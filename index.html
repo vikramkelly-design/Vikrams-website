@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikram Kelly</title>
+    <meta name="description" content="Vikram Kelly — student, soccer player, finance enthusiast, and sports photographer from Evanston, IL.">
+    <meta name="author" content="Vikram Kelly">
+    <meta property="og:title" content="Vikram Kelly">
+    <meta property="og:description" content="Soccer, finance, and building things.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- LOADER — fast typewriter -->
+    <div id="loader" class="loader">
+        <p class="loader-text" id="loader-text"></p>
+        <p class="loader-sub">Evanston, IL</p>
+    </div>
+
+    <!-- SITE CONTENT -->
+    <div id="site-content">
+
+        <div class="editorial-page">
+
+            <header class="editorial-hero" id="editorial-hero">
+                <div class="editorial-hero-content">
+                    <div class="editorial-hero-text">
+                        <h1 class="editorial-name">VIKRAM<br>KELLY</h1>
+                        <div class="editorial-tagline" id="editorial-tagline"></div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="editorial-body">
+                <p class="scroll-reveal">
+                    I'm <strong>Vikram Kelly</strong>, a student at
+                    <a href="#experience" onclick="event.preventDefault();expandCard('experience')">Evanston Township High School</a>
+                    with a passion for <strong>finance</strong>, <strong>soccer</strong>, and
+                    <strong>photography</strong>. My strongest traits are hard work, resilience, and passion for what I do.
+                </p>
+
+                <p class="scroll-reveal">
+                    I'm the founder of the
+                    <a href="#experience" onclick="event.preventDefault();expandCard('experience')">Economics &amp; Investment Club</a>
+                    at my school, and I play for a club team in
+                    <a href="#experience" onclick="event.preventDefault();expandCard('experience')">MLS Next</a> —
+                    the highest level of youth soccer development in the US.
+                    I'm also the <strong>sports photographer</strong> for my school, capturing the moments that matter.
+                </p>
+
+                <p class="scroll-reveal">
+                    My latest project is
+                    <a href="#projects" onclick="event.preventDefault();expandCard('projects')"><strong>StockIQ</strong></a> —
+                    a paper trading platform that pulls real-time market data and runs analysis to evaluate stock health.
+                    I also spent time <a href="#experience" onclick="event.preventDefault();expandCard('experience')">volunteering in Costa Rica</a>,
+                    serving underprivileged communities.
+                </p>
+
+                <p class="scroll-reveal" style="margin-top: 1.5rem;">
+                    <a href="#contact" onclick="event.preventDefault();expandCard('contact')" class="cta-btn">
+                        Get in Touch &rarr;
+                    </a>
+                </p>
+            </main>
+
+            <footer class="editorial-footer">
+                <nav class="editorial-sitemap">
+                    <a href="#about"      onclick="event.preventDefault();expandCard('about')">About</a>
+                    <a href="#projects"   onclick="event.preventDefault();expandCard('projects')">Projects</a>
+                    <a href="#experience" onclick="event.preventDefault();expandCard('experience')">Experience</a>
+                    <a href="#blog"       onclick="event.preventDefault();expandCard('blog')">Blog</a>
+                    <a href="#contact"    onclick="event.preventDefault();expandCard('contact')">Contact</a>
+                </nav>
+                <div class="editorial-footer-bottom">
+                    <span>&copy; 2026 Vikram Kelly</span>
+                    <button class="minimal-theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">&#9790;</button>
+                </div>
+            </footer>
+        </div>
+
+        <!-- EXPAND OVERLAY -->
+        <div id="expand-overlay" class="expand-overlay">
+            <button class="expand-back" onclick="collapseCard()">&larr; Back</button>
+            <div class="expand-content" id="expand-content"></div>
+        </div>
+
+    </div>
+
+
+    <script>
+    // =============================================
+    // THEME
+    // =============================================
+    function toggleTheme() {
+        var html = document.documentElement;
+        var isDark = html.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+            html.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+            document.getElementById('theme-toggle').textContent = '\u263E';
+        } else {
+            html.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            document.getElementById('theme-toggle').textContent = '\u2600';
+        }
+    }
+    (function() {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            var btn = document.getElementById('theme-toggle');
+            if (btn) btn.textContent = '\u2600';
+        }
+    })();
+
+
+    // =============================================
+    // LOADER — fast typewriter
+    // =============================================
+    (function() {
+        var loaderEl = document.getElementById('loader');
+        var textEl = document.getElementById('loader-text');
+        var siteContent = document.getElementById('site-content');
+        var text = 'VIKRAM KELLY';
+        var i = 0;
+
+        function type() {
+            if (i < text.length) {
+                textEl.textContent += text[i];
+                i++;
+                setTimeout(type, 45 + Math.random() * 30);
+            } else {
+                // Pause briefly, then fade out
+                setTimeout(function() {
+                    loaderEl.classList.add('hidden');
+                    loaderEl.addEventListener('transitionend', function() {
+                        siteContent.classList.add('visible');
+                        document.dispatchEvent(new Event('loaderDone'));
+                    }, { once: true });
+                    // Fallback
+                    setTimeout(function() {
+                        if (!siteContent.classList.contains('visible')) {
+                            siteContent.classList.add('visible');
+                            document.dispatchEvent(new Event('loaderDone'));
+                        }
+                    }, 600);
+                }, 600);
+            }
+        }
+
+        var hasLoaded = sessionStorage.getItem('hasLoaded');
+        var perfData = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var isRefresh = perfData && perfData.type === 'reload';
+
+        if (hasLoaded && !isRefresh) {
+            loaderEl.classList.add('hidden');
+            loaderEl.style.display = 'none';
+            siteContent.classList.add('visible');
+            document.dispatchEvent(new Event('loaderDone'));
+        } else {
+            setTimeout(type, 200);
+            sessionStorage.setItem('hasLoaded', 'true');
+        }
+    })();
+
+
+    // =============================================
+    // TAGLINE — simple typewriter
+    // =============================================
+    (function() {
+        var el = document.getElementById('editorial-tagline');
+        if (!el) return;
+        var text = 'Student. Soccer player. Investor.';
+        var i = 0;
+
+        function typeTagline() {
+            if (i < text.length) {
+                el.textContent += text[i];
+                i++;
+                setTimeout(typeTagline, 30 + Math.random() * 20);
+            }
+        }
+
+        document.addEventListener('loaderDone', function() {
+            setTimeout(typeTagline, 400);
+        }, { once: true });
+    })();
+
+
+    // =============================================
+    // SCROLL REVEAL
+    // =============================================
+    (function() {
+        var reveals = document.querySelectorAll('.scroll-reveal');
+        if (!reveals.length) return;
+        reveals.forEach(function(el, i) {
+            el.style.transitionDelay = (i * 0.1) + 's';
+        });
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.addEventListener('loaderDone', function() {
+            setTimeout(function() {
+                reveals.forEach(function(el) { observer.observe(el); });
+            }, 200);
+        });
+    })();
+
+
+    // =============================================
+    // SECTION CONTENT
+    // =============================================
+    var sectionContent = {
+        about: {
+            title: 'About',
+            html: '<p>I\u2019m <strong>Vikram Kelly</strong>, a student at Evanston Township High School with a deep interest in finance, technology, and soccer. I believe in working hard, learning constantly, and building things that have real impact.</p><p>Outside of school, I spend most of my time on the pitch playing for my MLS Next club team \u2014 the highest level of youth soccer development in the US \u2014 and behind the lens capturing sports moments as my school\u2019s photographer.</p><p>Finance has been a passion of mine from a young age. I founded the Economics & Investment Club at my school to share that passion with others and create a space for students to learn about markets, investing, and economic thinking.</p><p>My love for finance runs deep \u2014 so I decided to build something around it. StockIQ is a paper trading platform I created that pulls real-time market data and runs analysis to score stock health. It\u2019s my way of turning a passion into something people can actually use to learn about the market.</p>'
+        },
+        projects: {
+            title: 'Projects',
+            html: '<div class="project-item"><div class="exp-meta">Finance \u00b7 Web App \u00b7 2025\u2013Present</div><h3>StockIQ</h3><p>A paper trading platform that pulls real-time stock market data and runs complex calculations to determine the health and momentum of individual stocks. Built to make learning about the market interactive and data-driven \u2014 without risking real money.</p><p>Features include live price feeds, health scoring algorithms, portfolio simulation, and performance tracking over time.</p><a href="#" class="project-link">View Project \u2192</a></div><div class="project-item"><div class="exp-meta">Photography \u00b7 Ongoing</div><h3>Sports Photography</h3><p>I shoot sports photography for Evanston Township High School, covering games, meets, and athletic events. I focus on capturing the emotion, motion, and decisive moments that define competitive sport.</p></div>'
+        },
+        experience: {
+            title: 'Experience',
+            html: '<div class="exp-item"><div class="exp-meta">Evanston Township High School \u00b7 Founder</div><h3>Economics & Investment Club</h3><p>Founded and lead the Economics & Investment Club at ETHS \u2014 a student-run organization dedicated to financial literacy, market analysis, and investment strategy. We host discussions, run paper trading competitions, and bring in speakers from the finance world.</p></div><div class="exp-item"><div class="exp-meta">MLS Next \u00b7 Club Soccer</div><h3>Soccer \u2014 MLS Next Player</h3><p>Compete at the MLS Next level, the premier development pathway for elite youth soccer in the United States. Playing at this level has taught me discipline, teamwork, resilience under pressure, and how to perform when it matters most.</p></div><div class="exp-item"><div class="exp-meta">Costa Rica \u00b7 Community Service</div><h3>Volunteer \u2014 Costa Rica</h3><p>Traveled to Costa Rica to serve underprivileged communities, working directly with local families and organizations. The experience gave me perspective on global inequality, reinforced the value of community, and deepened my sense of responsibility to give back.</p></div><div class="exp-item"><div class="exp-meta">ETHS Athletics \u00b7 Photographer</div><h3>Sports Photographer</h3><p>Official sports photographer for Evanston Township High School \u2014 shooting athletic events, games, and competitions across multiple sports. Responsible for editing and publishing photos for school media.</p></div>'
+        },
+        blog: {
+            title: 'Blog',
+            html: '<p style="color:var(--text-muted);font-style:italic;margin-bottom:var(--space-md);">Essays and thoughts on finance, soccer, and building things \u2014 coming soon.</p><div class="blog-item"><div class="exp-meta">Finance</div><h3>Why Every Student Should Learn to Read a Stock Chart</h3><p>Financial literacy is one of the most underrated skills you can develop in high school. Here\u2019s why I think every student should understand the basics of market data \u2014 and how I\u2019m trying to make that easier with StockIQ.</p></div><div class="blog-item"><div class="exp-meta">Soccer</div><h3>What MLS Next Taught Me About Pressure</h3><p>Playing competitive soccer at a high level has given me lessons that go far beyond the pitch \u2014 about handling pressure, recovering from failure, and performing when the stakes are real.</p></div><div class="blog-item"><div class="exp-meta">Life</div><h3>Costa Rica Changed How I Think About Purpose</h3><p>Spending time serving communities in Costa Rica shifted my perspective on what it means to work hard and why. A reflection on the trip and what I brought home.</p></div>'
+        },
+        contact: {
+            title: 'Contact',
+            html: '<p>I\u2019m always open to connecting \u2014 whether it\u2019s about finance, soccer, photography, or building something new together.</p><div class="contact-links"><a class="contact-link" href="mailto:vikram.Kelly@gmail.com"><span class="contact-link-label">Email</span>vikram.Kelly@gmail.com</a><a class="contact-link" href="https://instagram.com/vikramkelly" target="_blank"><span class="contact-link-label">Instagram</span>@vikramkelly</a></div>'
+        }
+    };
+
+
+    // =============================================
+    // EXPAND / COLLAPSE
+    // =============================================
+    function expandCard(id) {
+        var overlay = document.getElementById('expand-overlay');
+        var content = document.getElementById('expand-content');
+        var section = sectionContent[id];
+        if (!section) return;
+        content.innerHTML = '<h2>' + section.title + '</h2>' + section.html;
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        overlay.scrollTop = 0;
+    }
+
+    function collapseCard() {
+        document.getElementById('expand-overlay').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') collapseCard();
+    });
+    </script>
+
+</body>
+</html>
